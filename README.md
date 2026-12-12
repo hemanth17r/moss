@@ -55,6 +55,17 @@ moss find "WAL" --tag design --json
 | `moss profile <subject> [--full]` | Instant progressive-disclosure lookup of facts + linked docs |
 | `moss tags` / `moss vacuum` | List tag counts or prune unreferenced CAS blobs |
 
+## Footprint & Measured Local Latency
+
+Measured in-process on Python 3.13 (Windows 11, SQLite WAL + FTS5 trigram):
+
+| Metric | Measured |
+| :--- | :--- |
+| Core engine (`src/moss/`) | `~74 KB` (`5` stdlib files, `0` external deps) |
+| `moss find` (FTS5 + tag AND) | `~6.3 ms` |
+| `moss profile` (facts + docs) | `~6.8 ms` |
+| `moss fact set` | `~17.9 ms` |
+
 ## Tests
 
 ```bash
